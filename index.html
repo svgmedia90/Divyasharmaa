@@ -1,0 +1,387 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Divya Sharma | Cricket Community</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+min-height:100vh;
+min-height:100dvh;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+font-family:'Poppins',sans-serif;
+background:linear-gradient(-45deg,#ffc3df,#e4c1ff,#fff0f6,#c9c5ff);
+background-size:400% 400%;
+animation:bgMove 10s ease infinite;
+overflow-x:hidden;
+}
+
+@keyframes bgMove{
+0%{background-position:0% 50%}
+50%{background-position:100% 50%}
+100%{background-position:0% 50%}
+}
+
+/* Floating Hearts */
+
+.hearts{
+position:fixed;
+inset:0;
+pointer-events:none;
+overflow:hidden;
+}
+
+.heart{
+position:absolute;
+bottom:-60px;
+animation:floatUp linear infinite;
+opacity:.5;
+}
+
+@keyframes floatUp{
+0%{transform:translateY(0) rotate(0deg);opacity:0}
+20%{opacity:.6}
+100%{transform:translateY(-115vh) rotate(45deg);opacity:0}
+}
+
+/* Main Card */
+
+.card{
+position:relative;
+width:100%;
+max-width:410px;
+padding:32px 24px;
+border-radius:32px;
+background:rgba(255,255,255,.75);
+backdrop-filter:blur(20px);
+border:2px solid rgba(255,255,255,.9);
+box-shadow:0 15px 60px rgba(190,70,150,.22);
+text-align:center;
+animation:appear 1s ease;
+}
+
+@keyframes appear{
+from{opacity:0;transform:translateY(30px) scale(.95)}
+to{opacity:1;transform:translateY(0) scale(1)}
+}
+
+.top-tag{
+display:inline-block;
+padding:7px 18px;
+border-radius:30px;
+background:#ffe2f1;
+color:#d63384;
+font-size:11px;
+font-weight:700;
+letter-spacing:1.5px;
+margin-bottom:22px;
+}
+
+/* Logo */
+
+.logo-box{
+position:relative;
+width:125px;
+height:125px;
+margin:0 auto 20px;
+padding:5px;
+border-radius:50%;
+background:linear-gradient(135deg,#ff63ad,#b18aff,#ffb6dc);
+box-shadow:0 0 30px #ff9acb;
+animation:glow 2s infinite alternate;
+}
+
+.logo-box img{
+width:100%;
+height:100%;
+border-radius:50%;
+object-fit:cover;
+border:4px solid white;
+}
+
+@keyframes glow{
+from{box-shadow:0 0 15px #ff9acb}
+to{box-shadow:0 0 40px #ed8ee9}
+}
+
+.sparkle{
+position:absolute;
+font-size:25px;
+animation:sparkle 2s infinite alternate;
+}
+
+.sparkle.one{
+top:0;
+right:-10px;
+}
+
+.sparkle.two{
+bottom:0;
+left:-10px;
+}
+
+@keyframes sparkle{
+from{transform:scale(.8)}
+to{transform:scale(1.2)}
+}
+
+h1{
+font-size:30px;
+font-weight:800;
+background:linear-gradient(90deg,#e83e8c,#9355db);
+-webkit-background-clip:text;
+background-clip:text;
+-webkit-text-fill-color:transparent;
+}
+
+.subtitle{
+font-size:12px;
+color:#8c6595;
+letter-spacing:2px;
+margin:5px 0 20px;
+}
+
+.welcome{
+background:linear-gradient(135deg,#fff0f7,#f1e8ff);
+padding:16px;
+border-radius:18px;
+border:1px solid #f7cce7;
+margin-bottom:20px;
+}
+
+.welcome h2{
+font-size:17px;
+color:#c13d8c;
+margin-bottom:5px;
+}
+
+.welcome p{
+font-size:12px;
+color:#906b99;
+}
+
+/* Features */
+
+.features{
+display:flex;
+flex-direction:column;
+gap:10px;
+margin:20px 0;
+}
+
+.feature{
+display:flex;
+align-items:center;
+gap:12px;
+padding:12px 15px;
+background:rgba(255,255,255,.8);
+border:1px solid #f7d7ec;
+border-radius:15px;
+font-size:13px;
+font-weight:500;
+color:#78517f;
+text-align:left;
+}
+
+.feature span{
+font-size:19px;
+}
+
+/* Telegram Button */
+
+.join-btn{
+display:flex;
+justify-content:center;
+align-items:center;
+gap:10px;
+width:100%;
+padding:17px 12px;
+border-radius:50px;
+background:linear-gradient(110deg,#ff479b,#ac65ed);
+color:white;
+font-size:16px;
+font-weight:700;
+text-decoration:none;
+box-shadow:0 8px 25px rgba(219,72,164,.4);
+position:relative;
+overflow:hidden;
+animation:pulse 2.5s infinite;
+transition:.3s;
+}
+
+@keyframes pulse{
+0%,100%{transform:scale(1)}
+50%{transform:scale(1.035)}
+}
+
+.join-btn::before{
+content:"";
+position:absolute;
+top:0;
+left:-100%;
+width:70%;
+height:100%;
+background:linear-gradient(90deg,transparent,rgba(255,255,255,.45),transparent);
+animation:shine 3s infinite;
+}
+
+@keyframes shine{
+0%{left:-100%}
+60%,100%{left:150%}
+}
+
+.join-btn:hover{
+box-shadow:0 8px 35px #e77cce;
+}
+
+.telegram-icon{
+width:23px;
+height:23px;
+flex-shrink:0;
+}
+
+.small-text{
+margin-top:12px;
+font-size:11px;
+color:#9b739f;
+}
+
+.footer{
+margin-top:22px;
+padding-top:15px;
+border-top:1px solid #efd6eb;
+font-size:10px;
+color:#a58ba9;
+line-height:1.8;
+}
+
+@media(prefers-reduced-motion:reduce){
+*,*::before,*::after{
+animation:none!important;
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="hearts" id="hearts" aria-hidden="true"></div>
+
+<main class="card">
+
+<div class="top-tag">
+♡ CRICKET COMMUNITY ♡
+</div>
+
+<div class="logo-box">
+<img src="logo.png" alt="Divya Sharma Logo">
+<span class="sparkle one">✨</span>
+<span class="sparkle two">🌸</span>
+</div>
+
+<h1>Divya Sharma</h1>
+
+<div class="subtitle">
+CRICKET • ANALYSIS • UPDATES
+</div>
+
+<div class="welcome">
+<h2>Welcome To My Family 💗</h2>
+<p>Let's enjoy the beautiful game together!</p>
+</div>
+
+<div class="features">
+
+<div class="feature">
+<span>🏏</span>
+Cricket Match Analysis
+</div>
+
+<div class="feature">
+<span>🌸</span>
+Daily Cricket Updates
+</div>
+
+<div class="feature">
+<span>💎</span>
+Exclusive Cricket Insights
+</div>
+
+<div class="feature">
+<span>💖</span>
+Join Our Cricket Community
+</div>
+
+</div>
+
+<a href="https://t.me/+musE1dxZLCA4YWE9"
+class="join-btn"
+onclick="if(navigator.vibrate) navigator.vibrate(80);">
+
+<svg class="telegram-icon"
+xmlns="http://www.w3.org/2000/svg"
+viewBox="0 0 24 24"
+fill="currentColor">
+
+<path d="M12 0C5.37 0 0 5.37 0 12s5.37 12 12 12 12-5.37 12-12S18.63 0 12 0zm5.89 8.17-1.97 9.28c-.15.66-.54.82-1.09.51l-3-2.21-1.45 1.4c-.16.16-.3.3-.61.3l.21-3.06 5.56-5.02c.24-.21-.05-.33-.37-.12l-6.87 4.33-2.96-.93c-.64-.2-.65-.64.13-.94l11.57-4.46c.54-.2 1.01.13.85.92z"/>
+
+</svg>
+
+Join Divya Sharma ♡
+
+</a>
+
+<div class="small-text">
+✨ Connect With Us On Telegram ✨
+</div>
+
+<div class="footer">
+For Cricket Education & Entertainment Only
+<br>
+© Divya Sharma
+</div>
+
+</main>
+
+<script>
+
+const hearts = document.getElementById("hearts");
+const symbols = ["💗","🌸","♡","✨","💕"];
+
+for(let i=0;i<18;i++){
+
+const heart = document.createElement("span");
+
+heart.className = "heart";
+
+heart.textContent =
+symbols[Math.floor(Math.random()*symbols.length)];
+
+heart.style.left = Math.random()*100+"%";
+heart.style.fontSize = 12+Math.random()*20+"px";
+heart.style.animationDuration = 6+Math.random()*8+"s";
+heart.style.animationDelay = -Math.random()*12+"s";
+
+hearts.appendChild(heart);
+
+}
+
+</script>
+
+</body>
+</html>
